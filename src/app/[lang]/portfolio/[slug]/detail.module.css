@@ -1,0 +1,277 @@
+.hero {
+  padding-top: calc(var(--header-h) + clamp(2rem, 6vw, 4rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.back svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.back:hover svg {
+  transform: translateX(-3px);
+}
+
+.title {
+  font-size: var(--step-5);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  animation: in 1s var(--ease-out) both;
+}
+
+.kicker {
+  margin-top: 0.75rem;
+  color: var(--cyan);
+  font-size: var(--step-2);
+  animation: in 1s var(--ease-out) 0.08s both;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-top: 2.25rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--line);
+}
+
+.meta dt {
+  margin-bottom: 0.35rem;
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+
+.meta dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: 0;
+  text-align: left;
+  cursor: zoom-in;
+  animation: in 1.2s var(--ease-out) 0.2s both;
+}
+
+.cover img {
+  transition: transform 1.2s var(--ease-out);
+}
+
+.cover:hover img {
+  transform: scale(1.015);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------- Body ---------- */
+.body {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.story h2,
+.gallery h2 {
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--cyan);
+}
+
+.story h2:not(:first-child) {
+  margin-top: 3rem;
+}
+
+.overview {
+  max-width: 62ch;
+  color: var(--text);
+  font-size: var(--step-1);
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.features li {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-muted);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.gallery ul {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.thumb {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.thumb img {
+  width: 100%;
+  height: auto;
+  align-self: start;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-tile);
+  transition:
+    border-color 0.3s ease,
+    transform 0.6s var(--ease-out);
+}
+
+.thumb span {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+.thumb:hover img {
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+@media (min-width: 960px) {
+  .body {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 5rem;
+  }
+
+  .gallery {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
+  }
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 4rem);
+  background: rgba(3, 8, 17, 0.92);
+  backdrop-filter: blur(8px);
+  animation: fade 0.3s ease both;
+}
+
+.lightboxFigure {
+  width: min(1400px, 100%);
+  animation: in 0.45s var(--ease-out) both;
+}
+
+.lightboxFigure img {
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--r-tile);
+}
+
+.lightboxFigure figcaption {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+.lightboxFigure figcaption span {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.lbBtn {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--ink-raised);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lbBtn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lbBtn:hover {
+  border-color: var(--cyan);
+}
+
+.lbClose {
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.lbPrev,
+.lbNext {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.lbPrev {
+  left: 1.25rem;
+}
+
+.lbNext {
+  right: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .lbPrev,
+  .lbNext {
+    top: auto;
+    bottom: 1.25rem;
+    translate: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

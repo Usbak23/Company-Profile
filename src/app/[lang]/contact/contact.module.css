@@ -1,0 +1,153 @@
+.layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form,
+.info {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-frame);
+  background: var(--ink-raised);
+}
+
+.form {
+  display: grid;
+  gap: 1.5rem;
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgba(47, 107, 255, 0.18), transparent 60%),
+    var(--ink-raised);
+}
+
+.formTitle {
+  font-size: var(--step-3);
+}
+
+.fields {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: rgba(4, 10, 21, 0.65);
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(57, 208, 242, 0.15);
+}
+
+.feedback {
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-control);
+  font-size: var(--step--1);
+}
+
+.ok {
+  border: 1px solid rgba(61, 214, 140, 0.4);
+  background: rgba(61, 214, 140, 0.08);
+  color: var(--success);
+}
+
+.err {
+  border: 1px solid rgba(255, 107, 122, 0.4);
+  background: rgba(255, 107, 122, 0.08);
+  color: var(--danger);
+}
+
+.info {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.details {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.details dt {
+  margin-bottom: 0.25rem;
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.details a {
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.details a:hover {
+  color: var(--cyan);
+}
+
+.details address {
+  display: grid;
+  font-style: normal;
+}
+
+.map {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-tile);
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.7);
+}
+
+@media (min-width: 640px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}

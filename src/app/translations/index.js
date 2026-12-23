@@ -1,327 +1,320 @@
+import id from "./id";
+
 const translations = {
   en: {
-    // Header / Nav
     nav: {
       home: "Home",
       services: "Services",
-      portfolio: "Portfolio",
-      about: "About Us",
-      contact: "Contact Us",
-      toggleMenu: "Toggle navigation menu",
+      portfolio: "Work",
+      about: "About",
+      contact: "Start a project",
+      toggleMenu: "Open or close the menu",
     },
 
-    // Footer
     footer: {
-      desc: "Premium web solutions and enterprise IT architecture for the modern digital landscape.",
-      copyright: "© 2026 Agilix IT Solutions. All rights reserved.",
+      desc: "A software studio in Bogor building web platforms, point-of-sale and billing systems for growing businesses.",
+      copyright: "© 2026 PT Agilix Tech. All rights reserved.",
+      company: "Company",
+      process: "How we work",
+      connect: "Contact",
       legal: "Legal",
-      privacy: "Privacy Policy",
-      terms: "Terms of Service",
-      cookies: "Cookie Policy",
-      connect: "Connect",
-      support: "Support",
-      faq: "Milestones",
+      privacy: "Privacy policy",
+      terms: "Terms of service",
     },
 
-    // Language toggle
-    langToggle: {
-      label: "ID",
-      ariaLabel: "Switch to Indonesian",
-    },
-
-    // Home page
     home: {
-      heroBadge: "Next-Gen IT Solutions",
-      heroTitle: "Transform Your Business with",
-      heroTitleHighlight: "Premium Web Solutions",
+      heroTitle: "We build the software businesses run on every day.",
       heroDesc:
-        "Agilix engineers high-performance digital ecosystems. We blend corporate reliability with cutting-edge innovation to deliver scalable solutions for tech-forward enterprises.",
-      heroStart: "Ready to Start Your Project? →",
-      heroPortfolio: "View Portfolio",
+        "Agilix designs and engineers web platforms — from multi-outlet point of sale to subscription billing — and stays on to keep them running.",
+      heroStart: "Start a project",
+      heroWork: "See our work",
+      heroStageLabel: "Screens from Agilix POS and Agilix Console, both in production",
 
-      engineeringTitle: "Engineering the Future",
-      engineeringDesc:
-        "At Agilix, our mission is to empower organizations through illuminated precision and robust architecture. We build resilient, high-speed digital foundations that allow your technical vision to scale without friction.",
+      stackTitle: "What we build with",
 
-      featuredServicesTitle: "Featured Services",
-      featuredServicesSubtitle: "Architecting scalable solutions across the stack.",
-      allServices: "All Services →",
+      workTitle: "Running in production, not just in a pitch deck",
+      workDesc:
+        "Two products we designed, built and still operate. Cashiers open shifts on one; the other bills every tenant that uses it.",
+      workMore: "All projects",
+      workRead: "Read the case study",
 
-      service1Title: "Web Development",
-      service1Desc:
-        "High-performance web applications built on modern frameworks, ensuring rapid load times and seamless enterprise integration.",
-      service1f1: "Full-Stack Architecture",
-      service1f2: "API Development",
+      servicesTitle: "What we do",
+      servicesDesc:
+        "One team from first sketch to production server, so nothing gets lost between design, code and hosting.",
+      servicesMore: "Service details",
 
-      service2Title: "UI/UX Design",
-      service2Desc:
-        "Sleek, user-centric interfaces employing minimal friction pathways and cutting-edge visual design systems.",
-      service2f1: "Design Systems",
-      service2f2: "Interactive Prototyping",
+      processTitle: "From brief to go-live in eight checkpoints",
+      processDesc:
+        "Every project follows the same path, with payments tied to work you have signed off — never to time passed.",
 
-      service3Title: "Cloud Solutions",
-      service3Desc:
-        "Scalable, secure cloud infrastructure deployments optimizing operational efficiency and data resilience.",
-      service3f1: "AWS / Azure Migration",
-      service3f2: "DevOps Pipelines",
+      ctaTitle: "Have a system you need built or fixed?",
+      ctaDesc: "Tell us what it should do. We will come back with questions or a first estimate.",
+      ctaBtn: "Start a project",
+      ctaAlt: "Chat on WhatsApp",
     },
 
-    // Services page
+    // Shared list used on the home bento and the services page
+    serviceList: [
+      {
+        key: "web",
+        title: "Web platforms",
+        desc: "Business apps, dashboards and multi-tenant SaaS built on Next.js and Node — fast to load and easy to extend.",
+        items: ["Multi-tenant SaaS", "Admin dashboards", "Company websites", "API integrations"],
+      },
+      {
+        key: "pos",
+        title: "Point of sale & operations",
+        desc: "Cashier, shift, inventory and PSAK-ready reporting for F&B and retail, across as many outlets as you run.",
+        items: ["Multi-outlet POS", "Inventory & stock", "Financial reports"],
+      },
+      {
+        key: "design",
+        title: "Product & UI design",
+        desc: "Interfaces your staff learn in an afternoon, backed by a design system so new screens stay consistent.",
+        items: ["UX flows", "Design systems", "Prototypes"],
+      },
+      {
+        key: "cloud",
+        title: "Cloud & DevOps",
+        desc: "Containerised deployments, CI pipelines, backups and monitoring on the provider you choose.",
+        items: ["Docker", "CI/CD", "Backups"],
+      },
+      {
+        key: "care",
+        title: "Maintenance & support",
+        desc: "Security patches, uptime monitoring and a direct line to the engineers who wrote the code.",
+        items: ["Monitoring", "Patching", "SLA"],
+      },
+    ],
+
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Laravel",
+      "PostgreSQL",
+      "MySQL",
+      "Prisma",
+      "Redis",
+      "Docker",
+      "Tailwind CSS",
+      "React Native",
+      "AWS",
+      "NextAuth.js",
+    ],
+
+    sectors: {
+      title: "Built for",
+      list: ["Cafés & restaurants", "Retail stores", "Multi-outlet chains", "SaaS operators", "Growing UMKM"],
+    },
+
     services: {
-      badge: "CAPABILITIES",
-      title: "Engineering",
-      titleHighlight: "Digital Solutions",
-      titleSuffix: "for Modern Enterprise.",
+      title: "Services built around the systems you run",
       subtitle:
-        "We deliver high-performance architecture, robust consulting, and meticulous support to ensure your technology infrastructure scales with your ambition.",
-
-      webDevTitle: "Custom Web Development",
-      webDevDesc:
-        "Bespoke architectures built for speed, security, and scalability. Complex web applications to high-conversion e-commerce engines.",
-      webDevItem1: "E-commerce Platforms",
-      webDevItem2: "Progressive Web Apps",
-      webDevItem3: "Corporate Profiles",
-      webDevItem4: "API Integrations",
-
-      consultTitle: "IT Consulting",
-      consultDesc:
-        "Strategic guidance to align your technology stack with business objectives, optimizing for ROI and future growth.",
-      consultLink: "DISCOVER MORE →",
-
-      supportTitle: "Maintenance & Support",
-      supportDesc:
-        "Proactive monitoring, security patching, and dedicated support to ensure zero downtime and optimal performance.",
-      supportLink: "VIEW SLA OPTIONS →",
-
-      methodologyTitle: "Our Services",
-      methodologySubtitle:
-        "A structured, transparent approach to delivering precision engineering.",
-
-      step1Number: "01",
-      step1Title: "Consult",
-      step1Desc: "Requirement gathering & technical scoping.",
-
-      step2Number: "02",
-      step2Title: "Design",
-      step2Desc: "Architecture planning & UI/UX prototyping.",
-
-      step3Number: "03",
-      step3Title: "Develop",
-      step3Desc: "Agile engineering & rigorous testing.",
-
-      step4Number: "04",
-      step4Title: "Launch",
-      step4Desc: "Deployment & continuous monitoring.",
+        "Design, engineering, hosting and support from one team. Pick one piece or hand us the whole thing.",
+      stepsTitle: "How an engagement starts",
+      stepsDesc: "The first four weeks of most projects, before the full delivery schedule kicks in.",
+      steps: [
+        { title: "Consult", desc: "We map your workflow, users and constraints, and agree on what success looks like." },
+        { title: "Design", desc: "Architecture plan and clickable prototype, reviewed with the people who will use it." },
+        { title: "Develop", desc: "Short sprints with a staging link you can open any time, tested as we go." },
+        { title: "Launch", desc: "Production deployment, data migration, training and monitoring from day one." },
+      ],
+      ctaTitle: "Not sure which service you need?",
+      ctaDesc: "Describe the problem instead. We will tell you how we would approach it and what it would cost.",
     },
 
-    // Portfolio page
     portfolio: {
-      title: "Our",
-      titleHighlight: "Projects",
+      title: "Work",
       subtitle:
-        "A curated selection of high-performance digital solutions — from web apps and APIs to mobile platforms.",
-
+        "Systems we designed, built and still operate. Each one started as a conversation about a real business problem.",
       filterAll: "All",
-      filterEcommerce: "E-commerce",
-      filterCorporate: "Corporate",
-      filterStartup: "Startup",
-
-      sourceLabel: "Source",
-      liveLabel: "Live Demo",
-
+      viewDetails: "Read the case study",
       ctaTitle: "Have a project in mind?",
-      ctaDesc: "Let's work together to build something great. Our team is ready to engineer your vision.",
-      ctaBtn: "Start a Project →",
+      ctaDesc: "Tell us what you are building and we will get back to you.",
+      ctaBtn: "Start a project",
+    },
 
-      projects: [
+    about: {
+      title: "A small engineering team that ships and stays",
+      subtitle:
+        "Agilix is a software studio in Bogor. We build and run web platforms for businesses that need them to work every day — at the till, in the back office and in the field.",
+      missionTitle: "Mission",
+      missionDesc:
+        "Turn how a business actually works into software that is reliable, clear to use and cheap to maintain.",
+      visionTitle: "Vision",
+      visionDesc:
+        "Be the technology partner Indonesian businesses keep for years, because their systems keep working.",
+      valuesTitle: "What we hold ourselves to",
+      values: [
         {
-          id: 1,
-          category: "corporate",
-          tag: "Corporate",
-          status: "completed",
-          statusLabel: "Completed",
-          title: "Nexus Trade Platform — RESTful API Backend",
-          desc: "Enterprise API backend built with Node.js & TypeScript, powering 100+ endpoints for a large-scale plantation management system.",
-          techs: ["Node.js", "TypeScript", "Express.js", "Docker", "PostgreSQL", "Redis"],
-          sourceUrl: "#",
-          liveUrl: null,
+          title: "Built to be maintained",
+          desc: "Clear architecture, typed code and tests, so the next change is as cheap as the first.",
         },
         {
-          id: 2,
-          category: "corporate",
-          tag: "Corporate",
-          status: "inProgress",
-          statusLabel: "In Progress",
-          title: "Aegis Data Mesh — Dashboard & Operational Management",
-          desc: "Frontend dashboard built with Next.js 14 + TypeScript + Material UI, managing complex operational workflows with real-time analytics.",
-          techs: ["Next.js", "TypeScript", "Tailwind CSS", "Docker", "PostgreSQL"],
-          sourceUrl: "#",
-          liveUrl: null,
+          title: "Paid by milestone",
+          desc: "Scope is locked before we start and each payment follows a sign-off, so you always know where the project stands.",
         },
         {
-          id: 3,
-          category: "startup",
-          tag: "Startup",
-          status: "completed",
-          statusLabel: "Completed",
-          title: "Veloce MVP — SaaS Wedding Invitation Platform",
-          desc: "SaaS platform for creating digital wedding invitations. Users can build custom invitation pages using URL-based configurations.",
-          techs: ["React", "Next.js", "Tailwind CSS", "Prisma", "MySQL"],
-          sourceUrl: "#",
-          liveUrl: "#",
-        },
-        {
-          id: 4,
-          category: "startup",
-          tag: "Startup",
-          status: "completed",
-          statusLabel: "Completed",
-          title: "Lumina Cart — Travel Landing Page",
-          desc: "Headless multi-tenant travel landing page built from Figma HTML, featuring smooth scroll animations and interactive destination sliders.",
-          techs: ["React", "TypeScript", "Tailwind CSS", "GraphQL", "Stripe"],
-          sourceUrl: "#",
-          liveUrl: "#",
-        },
-        {
-          id: 5,
-          category: "startup",
-          tag: "Startup",
-          status: "completed",
-          statusLabel: "Completed",
-          title: "Mobile — Palm Oil Plantation Management App",
-          desc: "Cross-platform mobile app for field-level plantation management, supporting offline mode and real-time data synchronization.",
-          techs: ["React Native", "TypeScript", "Redux", "PostgreSQL", "AWS"],
-          sourceUrl: "#",
-          liveUrl: null,
-        },
-        {
-          id: 6,
-          category: "corporate",
-          tag: "Corporate",
-          status: "completed",
-          statusLabel: "Completed",
-          title: "ProjectFlow — Project & Ticket Management System",
-          desc: "Full-featured project management platform built on Laravel 12 + Filament, empowering teams to manage tasks, milestones, and clients.",
-          techs: ["Laravel", "PHP", "MySQL", "Livewire", "Docker"],
-          sourceUrl: "#",
-          liveUrl: "#",
+          title: "Secure by default",
+          desc: "Role-based access, audit trails and encrypted transport are part of the first sprint, not an add-on.",
         },
       ],
     },
 
-    // About page
-    about: {
-      badge: "ABOUT AGILIX",
-      title: "Pioneering the",
-      titleHighlight: "Digital Frontier",
-      titleSuffix: "with Precision.",
-      subtitle:
-        "We are an elite collective of software engineers, system architects, and digital innovators building high-grade enterprise platforms.",
-      missionTitle: "Our Mission",
-      missionDesc:
-        "To transform business vision into resilient, scalable digital infrastructure through rigorous software engineering, transparent communication, and clean architecture.",
-      visionTitle: "Our Vision",
-      visionDesc:
-        "To be the foremost technology partner for tech-forward enterprises seeking robust modernization, high performance, and uncompromising quality.",
-      value1Title: "Architectural Integrity",
-      value1Desc:
-        "Every system component and line of code is engineered for speed, high availability, and effortless long-term maintainability.",
-      value2Title: "Milestone-Driven Delivery",
-      value2Desc:
-        "Transparent project roadmap, predictable timelines, and structured verification phases from requirements to production deployment.",
-      value3Title: "Enterprise-Grade Security",
-      value3Desc:
-        "Security-first development approach adhering to modern encryption standards, regular auditing, and zero-trust architectural principles.",
-    },
-
-    // Contact page
     contact: {
-      badge: "INITIALIZE CONNECTION",
-      title: "Let's Build the",
-      titleHighlight: "Future",
-      titleSuffix: "Together",
+      title: "Let’s talk about what you need built",
       subtitle:
-        "Reach out to our team of engineering experts. Whether you have a specific project in mind or need strategic technical guidance, we are ready to execute.",
+        "Send a short description of the project or the problem, and we will reply by email.",
 
-      formTitle: "Secure Message Protocol",
-      labelName: "FULL NAME",
-      placeholderName: "John Doe",
-      labelEmail: "CORPORATE EMAIL",
-      placeholderEmail: "john@company.com",
-      labelSubject: "SUBJECT",
-      placeholderSubject: "System Integration Inquiry",
-      labelMessage: "MESSAGE PAYLOAD",
-      placeholderMessage: "Detail your technical requirements here...",
-      submitBtn: "SEND →",
+      formTitle: "Send us a message",
+      labelName: "Full name",
+      placeholderName: "Your name",
+      labelEmail: "Work email",
+      placeholderEmail: "you@company.com",
+      labelSubject: "Subject",
+      placeholderSubject: "e.g. POS for three outlets",
+      labelMessage: "Message",
+      placeholderMessage: "What should the system do, who will use it, and when do you need it?",
+      submitBtn: "Send message",
+      sendingBtn: "Sending…",
+      successMsg: "Message sent. We will reply to the email you entered.",
+      errorFallback: "The message could not be sent. Check your connection and try again, or email us directly.",
 
-      infoTitle: "Global Headquarters",
-      locationLabel: "LOCATION",
+      infoTitle: "Office",
+      locationLabel: "Address",
       locationValue: "Komp. Inkopad, Kec. Tajurhalang\nKab. Bogor 16320",
-      emailLabel: "ELECTRONIC MAIL",
+      emailLabel: "Email",
       emailValue: "agilixsan@gmail.com",
-      phoneLabel: "COMM LINK",
+      phoneLabel: "Phone & WhatsApp",
       phoneValue: "0895324435347",
 
-      milestoneBadge: "DEVELOPMENT ROADMAP",
-      milestoneTitle: "Project Execution",
-      milestoneHighlight: "Milestones",
+      milestoneTitle: "How a project runs",
       milestoneSubtitle:
-        "Our structured delivery lifecycle and transparent payment schedule from requirement gathering to official go-live.",
-      milestones: [
-        {
-          step: "01",
-          title: "Gathering Requirement",
-          payment: null,
-          desc: "In-depth discovery session to understand your business objectives, target audience, technical scope, and functional specifications.",
-        },
-        {
-          step: "02",
-          title: "Lock Requirement",
-          payment: null,
-          desc: "Finalizing and locking project scope, system architecture blueprint, deliverables timeline, and contract sign-off.",
-        },
-        {
-          step: "03",
-          title: "Down Payment",
-          payment: "30%",
-          desc: "Initial commitment payment to allocate dedicated engineering squads and start technical sprint preparation.",
-        },
-        {
-          step: "04",
-          title: "Start Development",
-          payment: null,
-          desc: "Active development sprints covering frontend UI implementation, backend services, API integrations, and database schemas.",
-        },
-        {
-          step: "05",
-          title: "Internal Testing",
-          payment: null,
-          desc: "Comprehensive QA testing, unit testing, performance benchmarks, bug fixing, and security vulnerability scans.",
-        },
-        {
-          step: "06",
-          title: "User Acceptance Testing (UAT)",
-          payment: "20%",
-          desc: "Staging deployment for client review, feature validation against locked requirements, and milestone sign-off.",
-        },
-        {
-          step: "07",
-          title: "Production Acceptance Testing (PAT)",
-          payment: "20%",
-          desc: "End-to-end rehearsal in a production-like environment, data migration checks, and final client acceptance approval.",
-        },
-        {
-          step: "08",
-          title: "Go Live",
-          payment: "30%",
-          desc: "Official deployment to production servers, live domain launch, final payment settlement, and warranty support handover.",
-        },
-      ],
+        "Eight checkpoints from first call to go-live. Payments are tied to sign-offs, so you only pay for work you have approved.",
     },
+
+    meta: {
+      home: {
+        title: "Agilix IT Solutions — Web Platforms, POS & Custom Business Software",
+        desc: "Agilix is a software house in Bogor, Indonesia that designs, builds and runs web platforms — multi-outlet point of sale, subscription billing and custom business systems.",
+      },
+      services: {
+        title: "Services",
+        desc: "Web platforms, point of sale, product design, cloud hosting and ongoing support — one Agilix team from first sketch to production server.",
+      },
+      portfolio: {
+        title: "Work",
+        desc: "Case studies of Agilix products running in production: a multi-outlet POS system and a multi-tenant subscription billing console.",
+      },
+      about: {
+        title: "About",
+        desc: "Agilix is a small engineering team in Bogor that builds business software and stays on to run it — maintainable code, milestone payments and secure defaults.",
+      },
+      contact: {
+        title: "Contact",
+        desc: "Tell Agilix what you need built. Email, call or WhatsApp our team in Bogor, Indonesia, and see the eight milestones every project follows.",
+      },
+      privacy: {
+        title: "Privacy Policy",
+        desc: "What the Agilix website collects, why, and how to ask PT Agilix Tech to see, correct or delete your personal data.",
+      },
+      terms: {
+        title: "Terms of Service",
+        desc: "How Agilix projects are scoped, paid for by milestone, handed over and supported, including ownership and confidentiality.",
+      },
+      caseStudy: (name) => `${name} case study`,
+      notFound: "Page not found",
+      og: {
+        headline: "We build the software businesses run on every day.",
+        sub: "Web platforms, multi-outlet point of sale and subscription billing — built in Bogor, Indonesia.",
+      },
+    },
+
+    ui: {
+      homeLink: "Agilix — home",
+      language: "Language",
+      languageNames: { en: "English", id: "Bahasa Indonesia" },
+      inProduction: "In production",
+      paidSoFar: "Paid so far",
+      scrollSteps: "Scroll through the steps",
+      stepOf: (n, total, title) => `Step ${n} of ${total}: ${title}`,
+      payment: (pct) => `${pct}% payment`,
+      allWork: "All work",
+      status: "Status",
+      timeline: "Timeline",
+      type: "Type",
+      overview: "Overview",
+      whatItDoes: "What it does",
+      builtWith: "Built with",
+      screens: "Screens",
+      openScreens: "Open screenshots",
+      signIn: "sign-in screen",
+      screenshotOf: (name) => `${name} screenshot`,
+      close: "Close",
+      prev: "Previous screenshot",
+      next: "Next screenshot",
+      mapTitle: "Agilix office location on Google Maps",
+      heroShots: {
+        left: "Agilix Console admin dashboard showing tenants and subscriptions",
+        center: "Agilix POS multi-outlet sales report with net sales, gross profit and payment methods",
+        right: "Agilix POS cashier shift opening screen",
+      },
+      whatsappMsg: "Hello Agilix, I'd like to talk about a system or website for my business.",
+      whatsappLabel: "Chat on WhatsApp",
+      notFoundTitle: "This page doesn’t exist",
+      notFoundDesc: "The link may be mistyped or the page has moved. Start again from the home page or browse our work.",
+      notFoundHome: "Go to the home page",
+      notFoundWork: "Browse our work",
+    },
+
+    milestones: [
+      {
+        title: "Gather requirements",
+        payment: null,
+        desc: "Discovery sessions on your goals, users, scope and functional specs.",
+      },
+      {
+        title: "Lock requirements",
+        payment: null,
+        desc: "Scope, architecture, timeline and contract are agreed and signed.",
+      },
+      {
+        title: "Down payment",
+        payment: 30,
+        desc: "Reserves the engineering team and starts sprint preparation.",
+      },
+      {
+        title: "Development",
+        payment: null,
+        desc: "Sprints across interface, backend services, integrations and database.",
+      },
+      {
+        title: "Internal testing",
+        payment: null,
+        desc: "QA, performance checks, bug fixing and security scans.",
+      },
+      {
+        title: "User acceptance (UAT)",
+        payment: 20,
+        desc: "You review features on staging against the locked requirements.",
+      },
+      {
+        title: "Production acceptance (PAT)",
+        payment: 20,
+        desc: "Full rehearsal in a production-like environment, including data migration.",
+      },
+      {
+        title: "Go live",
+        payment: 30,
+        desc: "Production launch, final settlement and handover to warranty support.",
+      },
+    ],
   },
 };
 
-translations.id = translations.en;
+
+translations.id = id;
 
 export default translations;
-

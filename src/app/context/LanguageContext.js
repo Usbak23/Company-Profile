@@ -1,20 +1,16 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import { DEFAULT_LOCALE, localizePath } from "../data/i18n";
 
-const LanguageContext = createContext({ lang: "en", toggleLang: () => {} });
+const LanguageContext = createContext(DEFAULT_LOCALE);
 
-export function LanguageProvider({ children }) {
-  return (
-    <LanguageContext.Provider value={{ lang: "en", toggleLang: () => {} }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+export function LanguageProvider({ lang, children }) {
+  return <LanguageContext.Provider value={lang}>{children}</LanguageContext.Provider>;
 }
 
+/** Current language plus `href`, which turns "/about" into the link for that language. */
 export function useLanguage() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) return { lang: "en", toggleLang: () => {} };
-  return ctx;
+  const lang = useContext(LanguageContext);
+  return { lang, href: (path) => localizePath(lang, path) };
 }
-

@@ -1,0 +1,85 @@
+.stage {
+  --scroll: 0;
+  --tilt-x: 0;
+  --tilt-y: 0;
+  position: relative;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  perspective: 1600px;
+}
+
+/* Cyan→blue light behind the screens, echoing the logo's glow */
+.glow {
+  position: absolute;
+  inset: 0 6% -6%;
+  background:
+    radial-gradient(50% 60% at 35% 50%, rgba(57, 208, 242, 0.45), transparent 70%),
+    radial-gradient(45% 55% at 70% 55%, rgba(47, 107, 255, 0.55), transparent 70%);
+  filter: blur(40px);
+  opacity: calc(0.9 - var(--scroll) * 0.4);
+  pointer-events: none;
+}
+
+.rig {
+  position: relative;
+  aspect-ratio: 16 / 6.5;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--tilt-x) * 1deg + 8deg - var(--scroll) * 8deg)) rotateY(calc(var(--tilt-y) * 1deg));
+  transition: transform 0.6s var(--ease-out);
+}
+
+.shot {
+  position: absolute;
+  top: 0;
+  animation: rise 1.3s var(--ease-out) both;
+}
+
+.center {
+  left: 50%;
+  width: 74%;
+  z-index: 2;
+  transform: translateX(-50%) translateY(calc(var(--scroll) * -24px));
+  animation-delay: 0.35s;
+}
+
+.left,
+.right {
+  width: 50%;
+  top: 9%;
+  opacity: 0.7;
+  filter: saturate(0.85) brightness(0.8);
+}
+
+.left {
+  left: 0;
+  transform: translateX(calc(var(--scroll) * -36px)) translateZ(-120px) rotateY(10deg);
+  animation-delay: 0.55s;
+}
+
+.right {
+  right: 0;
+  transform: translateX(calc(var(--scroll) * 36px)) translateZ(-120px) rotateY(-10deg);
+  animation-delay: 0.65s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* On phones the side screens only add noise: show the main one, larger */
+  .rig {
+    aspect-ratio: 16 / 9;
+  }
+
+  .center {
+    width: 100%;
+  }
+
+  .left,
+  .right {
+    display: none;
+  }
+}

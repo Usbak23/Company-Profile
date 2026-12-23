@@ -1,0 +1,85 @@
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--ink-sunk);
+  padding-top: clamp(3.5rem, 7vw, 5rem);
+  font-size: 0.95rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about {
+  grid-column: 1 / -1;
+  max-width: 22rem;
+  color: var(--text-muted);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.logo {
+  border-radius: 10px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--text-muted);
+}
+
+.col a {
+  transition: color 0.2s ease;
+}
+
+.col a:hover {
+  color: var(--cyan);
+}
+
+.col address {
+  font-style: normal;
+  max-width: 16rem;
+}
+
+.colTitle {
+  margin-bottom: 0.35rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.bottom {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-block: 1.5rem 6rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1.6fr 1fr 1.2fr 0.8fr;
+    gap: 3rem;
+  }
+
+  .about {
+    grid-column: auto;
+  }
+
+  .bottom {
+    padding-bottom: 2rem;
+  }
+}

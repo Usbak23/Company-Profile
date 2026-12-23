@@ -1,0 +1,65 @@
+.band {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--r-frame) + 6px);
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgba(47, 107, 255, 0.45), transparent 60%),
+    radial-gradient(60% 100% at 0% 100%, rgba(57, 208, 242, 0.28), transparent 60%),
+    var(--ink-raised);
+}
+
+/* Slow drift of the light so the band never feels static */
+.band::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgba(57, 208, 242, 0.14) 80%, transparent 90%);
+  animation: sweep 14s linear infinite;
+  pointer-events: none;
+}
+
+.band > * {
+  position: relative;
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--step-4);
+}
+
+.desc {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: var(--text-muted);
+  font-size: var(--step-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (min-width: 900px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions :global(.btn) {
+    width: 100%;
+  }
+}

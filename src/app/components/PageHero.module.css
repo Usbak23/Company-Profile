@@ -1,0 +1,55 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(3.5rem, 9vw, 7rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+}
+
+/* Blueprint grid that fades out toward the content */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: radial-gradient(80% 90% at 20% 0%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(80% 90% at 20% 0%, #000, transparent 75%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+}
+
+.title {
+  max-width: 16ch;
+  font-size: var(--step-5);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  animation: title-in 1s var(--ease-out) both;
+}
+
+.subtitle {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  animation: title-in 1s var(--ease-out) 0.12s both;
+}
+
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  animation: title-in 1s var(--ease-out) 0.22s both;
+}
